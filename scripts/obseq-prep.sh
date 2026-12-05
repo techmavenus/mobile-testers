@@ -19,7 +19,7 @@ cat > ios/Obseq/GoogleService-Info.plist <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>API_KEY</key><string>AIzaSyA00000000000000000000000000000000</string>
+<key>API_KEY</key><string>placeholder-not-a-key</string>
 <key>GCM_SENDER_ID</key><string>000000000000</string>
 <key>BUNDLE_ID</key><string>xyz.obseq.savings</string>
 <key>PROJECT_ID</key><string>obseq-testers-placeholder</string>
