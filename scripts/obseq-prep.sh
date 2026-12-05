@@ -15,11 +15,13 @@ ENV
 grep -q '!context.dev &&' metro.config.js
 sed -i.bak 's/!context.dev &&/false \&\&/' metro.config.js
 # Fake Firebase values: FirebaseApp.configure() needs the file to exist; push stays off.
-cat > ios/Obseq/GoogleService-Info.plist <<'PLIST'
+# Firebase Installations rejects a key not shaped ^A[\w-]{38}$ (crash at launch); this one is all x.
+FAKE_KEY=A$(printf 'x%.0s' $(seq 38))
+cat > ios/Obseq/GoogleService-Info.plist <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>API_KEY</key><string>placeholder-not-a-key</string>
+<key>API_KEY</key><string>$FAKE_KEY</string>
 <key>GCM_SENDER_ID</key><string>000000000000</string>
 <key>BUNDLE_ID</key><string>xyz.obseq.savings</string>
 <key>PROJECT_ID</key><string>obseq-testers-placeholder</string>
@@ -27,3 +29,9 @@ cat > ios/Obseq/GoogleService-Info.plist <<'PLIST'
 <key>IS_GCM_ENABLED</key><true/>
 </dict></plist>
 PLIST
+cat > android/app/google-services.json <<JSON
+{"project_info":{"project_number":"000000000000","project_id":"obseq-testers-placeholder","storage_bucket":"obseq-testers-placeholder.appspot.com"},
+ "client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"xyz.obseq.savings"}},
+  "oauth_client":[],"api_key":[{"current_key":"$FAKE_KEY"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],
+ "configuration_version":"1"}
+JSON
